@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2024
-** B-PSU-200-LYN-2-1-minishell1-elias.pujol-hering
+** B-CPE-210-LYN-2-1-stumper7-elias.pujol-hering
 ** File description:
-** my_str_to_word_array
+** my_str_to_word_array.c
 */
 
 #include <stddef.h>
@@ -25,12 +25,12 @@ void condition(char const *str, char **words, int y)
     int i = 0;
     int x = 0;
 
-    words[y] = malloc(sizeof(char) * (strlen(str - 1)));
+    words[y] = malloc(sizeof(char) * my_strlen(str));
     while (str[i] != '\0') {
         if (charact(str[i]) == 1) {
             words[y][x] = '\0';
             y++;
-            words[y] = malloc(sizeof(char) * (strlen(str +1)));
+            words[y] = malloc(sizeof(char) * my_strlen(str));
             i++;
             x = 0;
         }
@@ -48,7 +48,7 @@ char **my_str_to_word_array(char const *str)
 {
     int word_count = my_strlen(str);
     int y = 0;
-    char **words = malloc(sizeof(char *) * (word_count + 10));
+    char **words = malloc(sizeof(char *) * word_count);
 
     condition(str, words, y);
     return (words);

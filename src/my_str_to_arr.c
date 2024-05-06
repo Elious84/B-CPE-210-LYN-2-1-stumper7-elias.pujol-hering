@@ -36,11 +36,11 @@ char **my_str_to_arr(char *str, char sep)
 
     if (!str || !sep)
         return NULL;
-    tab = malloc(sizeof(char *) * (get_nb_word(str, sep) + 1));
+    tab = malloc(sizeof(char *) * (get_nb_word(str, sep) + 10));
     for (int i = 0; i < p; i++)
         if (str[i] != sep) {
             word_len = get_word_len(str + i, sep);
-            tab[word_idx] = my_strndup(str + i, word_len);
+            tab[word_idx] = my_strndup(str + i, word_len + 1);
             tab[word_idx][word_len] = '\0';
             i += word_len;
             word_idx++;

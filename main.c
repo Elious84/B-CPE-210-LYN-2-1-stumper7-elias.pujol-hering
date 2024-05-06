@@ -19,7 +19,7 @@ int create_map(arg_t *all, char *path)
     }
     map = malloc(sb.st_size + 1);
     read(fd, map, sb.st_size);
-    map[sb.st_size + 1] = '\0';
+    map[sb.st_size] = '\0';
     all->tab = my_str_to_word_array(map);
     free(map);
     return 0;
