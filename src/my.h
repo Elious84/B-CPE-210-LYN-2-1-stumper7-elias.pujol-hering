@@ -38,5 +38,8 @@ char *my_strcat(char *dest, const char *src);
 int my_getnbr(char const *str);
 char *int_in_str(int nb);
 void my_put_in_fd(char *str, int fd);
+void print_arg(char **arg);
+char my_putchar(char c);
+int my_putstr(char const *str);
 
 #endif /* !MY_H_ */
