@@ -44,5 +44,6 @@ void verif(arg_t *all, char **av)
         for (int j = 0; all->tab[j] != NULL; j++) {
             checks_char(all, j);
         }
+        initialize(all);
     }
 }

@@ -38,6 +38,5 @@ int main(int ac, char **av)
         return 84;
     }
     verif(all, av);
-    initialize(all);
     print_arg(all->tab);
 }

@@ -7,17 +7,18 @@
 
 #include "my.h"
 
-void initialize_letter(arg_t *all, int j, int i) {
+void initialize_letter(arg_t *all, int j, int i)
+{
     if (all->tab[i][j] == 'B')
         all->tab[i][j] = 'X';
     if (all->tab[i][j] == 'O')
         all->tab[i][j] = '.';
-    printf("dhhdhd");
 }
 
-void initialize(arg_t *all) {
+void initialize(arg_t *all)
+{
     for (int i = 0; all->tab[i] != NULL; i++) {
-        for (int j = 0; all->tab[i][j] != '\0'; i++) {
+        for (int j = 0; all->tab[i][j] != '\0'; j++) {
             initialize_letter(all, j, i);
         }
     }
