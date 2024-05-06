@@ -9,24 +9,19 @@
 
 int check_nbr(arg_t *all, int j, int i)
 {
-    int nbr_oc = 0;
+    int nbr = 0;
 
-    for (int o = i - 1; o <= i + 1; o++) {
-        if (all->tab[j - 1][o] == 'X' || all->tab[j - 1][o] == 'O') {
-            nbr_oc += 1;
-        }
-        if (all->tab[j + 1][o] == 'X' || all->tab[j + 1][o] == 'O') {
-            nbr_oc += 1;
-        }
+    for (; all->tab[nbr] != NULL; nbr++);
+    if (j == 0) {
+        return check_first_line(all, j, i);
+    } else if (j == nbr) {
+        return check_last_line(all, j, i);
+    } else {
+        return check_other_line(all, j, i);
     }
-    if (all->tab[j][i - 1] == 'X' || all->tab[j][i - 1] == 'O')
-        nbr_oc += 1;
-    if (all->tab[j][i + 1] == 'X' || all->tab[j][i + 1] == 'O')
-        nbr_oc += 1;
-    return nbr_oc;
 }
 
-void check_char(arg_t *all, int j)
+void checks_char(arg_t *all, int j)
 {
     int nbr = 0;
 
@@ -45,9 +40,9 @@ void verif(arg_t *all, char **av)
 {
     int nbr_oc = atoi(av[2]);
 
-    for (int i = 0; i <= nbr_oc; i++) {
+    for (int i = 0; i < nbr_oc; i++) {
         for (int j = 0; all->tab[j] != NULL; j++) {
-            check_char(all, j);
+            checks_char(all, j);
         }
     }
 }

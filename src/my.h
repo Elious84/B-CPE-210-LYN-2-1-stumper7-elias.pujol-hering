@@ -42,5 +42,8 @@ void my_put_in_fd(char *str, int fd);
 void print_arg(char **arg);
 char my_putchar(char c);
 int my_putstr(char const *str);
+int check_first_line(arg_t *all, int j, int i);
+int check_last_line(arg_t *all, int j, int i);
+int check_other_line(arg_t *all, int j, int i);
 
 #endif /* !MY_H_ */
