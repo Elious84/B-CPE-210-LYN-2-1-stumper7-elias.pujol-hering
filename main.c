@@ -37,5 +37,6 @@ int main(int ac, char **av)
         fprintf(stderr, "Cannot open: %s", av[1]);
         return 84;
     }
+    verif(all, av);
     print_arg(all->tab);
 }

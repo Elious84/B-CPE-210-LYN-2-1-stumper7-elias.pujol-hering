@@ -26,6 +26,7 @@ typedef struct arg_s {
     char **tab;
 } arg_t;
 
+void verif(arg_t *all, char **av);
 char *my_strncpy(char *dest, char const *src, int n);
 char *my_strndup(char *str, int n);
 char **my_str_to_arr(char *str, char sep);
