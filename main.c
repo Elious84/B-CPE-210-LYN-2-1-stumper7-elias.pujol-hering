@@ -34,7 +34,7 @@ int main(int ac, char **av)
         return 84;
     }
     if (create_map(all, av[1]) == 84) {
-        fprintf(stderr, "Cannot open: %s", av[1]);
+        fprintf(stderr, "Cannot open: %s\n", av[1]);
         return 84;
     }
     verif(all, av);
