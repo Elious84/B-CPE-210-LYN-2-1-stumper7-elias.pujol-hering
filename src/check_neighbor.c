@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2024
+** B-CPE-210-LYN-2-1-stumper7-elias.pujol-hering
+** File description:
+** check_neighbor.c
+*/
+
 #include "my.h"
 
 int check_char(char c)
