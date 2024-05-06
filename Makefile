@@ -4,7 +4,7 @@
 ## File description:
 ## Makefile
 ##
-TARGET = fridge
+TARGET = gameoflife
 
 #! DON'T TOUCH
 # Compiler

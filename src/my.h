@@ -22,21 +22,12 @@
     #include <sys/types.h>
     #include <fcntl.h>
 
-typedef struct list_s {
-    char *ingredient;
-    int quantity;
-    struct list_s *next;
-}list_t;
-
 typedef struct arg_s {
-    char **ingredient;
-    char *str;
-    list_t *head;
+    char **tab;
 } arg_t;
 
 char *my_strncpy(char *dest, char const *src, int n);
 char *my_strndup(char *str, int n);
-list_t *reverse_list(arg_t *all);
 char **my_str_to_arr(char *str, char sep);
 int my_atoi(const char *str);
 char **my_str_to_word_array(char const *str);

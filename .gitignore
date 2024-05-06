@@ -1,0 +1,6 @@
+map.txt
+gameoflife
+*.o
+*.a
+vgcore.*
+obj

@@ -13,18 +13,17 @@
 
 int charact(char letter)
 {
-    if (letter == ' ') {
+    if (letter == '\n') {
         return 1;
     } else {
         return 0;
     }
 }
 
-void condition(char const *str, char **words)
+void condition(char const *str, char **words, int y)
 {
     int i = 0;
     int x = 0;
-    int y = 0;
 
     words[y] = malloc(sizeof(char) * (strlen(str - 1)));
     while (str[i] != '\0') {
@@ -48,8 +47,9 @@ void condition(char const *str, char **words)
 char **my_str_to_word_array(char const *str)
 {
     int word_count = my_strlen(str);
+    int y = 0;
     char **words = malloc(sizeof(char *) * (word_count + 10));
 
-    condition(str, words);
+    condition(str, words, y);
     return (words);
 }

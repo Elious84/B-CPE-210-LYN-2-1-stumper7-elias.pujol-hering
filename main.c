@@ -6,48 +6,35 @@
 */
 #include "src/my.h"
 
-int parsing(arg_t *ALL, char **tab)
+int create_map(arg_t *all, char *path)
 {
-    int i = 0;
+    int fd;
+    char *map;
+    struct stat sb;
 
-    for (; tab[i] != NULL; i++);
-    if (my_strcomp(tab[0], "addToFridge") == 0 && i == 3)
-        return add(ALL, tab);
-    if (my_strcomp(tab[0], "disp") == 0 && i == 2) {
-        if (my_strcomp(tab[1], "fridge") == 0) {
-            return disp(ALL);
-        }
+    stat(path, &sb);
+    fd = open(path, O_RDONLY);
+    if (fd == -1) {
+        return 84;
     }
-    if (my_strcomp(tab[0], "make") == 0 && i == 2) {
-        return make(ALL, tab);
-    }
-    if (my_strcomp(tab[0], "exit") == 0 && i == 1) {
-        return exit_file(ALL);
-    }
-    fprintf(stderr, "\'%s\': Invalid operation\n", ALL->str);
+    map = malloc(sb.st_size + 1);
+    read(fd, map, sb.st_size);
+    map[sb.st_size + 1] = '\0';
+    all->tab = my_str_to_word_array(map);
+    free(map);
     return 0;
 }
 
-int main(void)
+int main(int ac, char **av)
 {
-    arg_t *ALL = malloc(sizeof(arg_t));
-    char **tab;
-    size_t size;
-    ssize_t intput;
+    arg_t *all = malloc(sizeof(arg_t));
 
-    ALL->head = NULL;
-    save_file(ALL);
-    while (1) {
-        intput = getline(&ALL->str, &size, stdin);
-        if (intput == -1) {
-            return exit_file(ALL);
-            break;
-        }
-        if (intput > 0 && ALL->str[intput - 1] == '\n')
-            ALL->str[intput - 1] = '\0';
-        tab = my_str_to_word_array(ALL->str);
-        parsing(ALL, tab);
+    if (ac != 3) {
+        fprintf(stderr, "Too few argument\n");
+        return 84;
     }
-    free(ALL);
-    return 0;
+    if (create_map(all, av[1]) == 84) {
+        fprintf(stderr, "Cannot open: %s", av[1]);
+        return 84;
+    }
 }
